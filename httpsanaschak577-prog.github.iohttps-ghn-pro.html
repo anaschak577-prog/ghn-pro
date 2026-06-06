@@ -1,0 +1,1390 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GHN PRO - Experts en Hygiène, Santé & Environnement à Casablanca. Dératisation, Désinsectisation, Désinfection, Nettoyage professionnel, Piscines, Jardinage.">
+<meta name="keywords" content="dératisation Casablanca, désinsectisation Maroc, désinfection, nettoyage professionnel, piscine, jardinage, GHN PRO">
+<title>GHN PRO – Hygiène · Propreté · Sécurité | Casablanca, Maroc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-dark: #1a4a1f;
+  --green-mid: #2d6e35;
+  --green-light: #4a9b54;
+  --gold: #c9a227;
+  --gold-light: #e8b84b;
+  --cream: #f8f5ef;
+  --white: #ffffff;
+  --gray-light: #f2f2f0;
+  --gray-mid: #8a8a8a;
+  --gray-dark: #2a2a2a;
+  --text: #1c1c1c;
+  --shadow: 0 8px 40px rgba(0,0,0,0.10);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.15);
+  --radius: 16px;
+  --radius-sm: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+h1,h2,h3,h4 { font-family: 'Syne', sans-serif; }
+
+/* ── UTILITY ── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 96px 0; }
+.section-alt { background: var(--cream); }
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(74,155,84,0.12); color: var(--green-mid);
+  font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 6px 16px; border-radius: 100px; border: 1px solid rgba(74,155,84,0.25);
+  margin-bottom: 16px;
+}
+.badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green-light); }
+.section-title {
+  font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800;
+  color: var(--gray-dark); line-height: 1.15; margin-bottom: 16px;
+}
+.section-title span { color: var(--green-mid); }
+.section-sub { font-size: 1.05rem; color: var(--gray-mid); max-width: 600px; line-height: 1.7; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 28px; border-radius: 100px; font-family: 'Syne', sans-serif;
+  font-weight: 600; font-size: 0.9rem; text-decoration: none; cursor: pointer;
+  border: none; transition: all 0.3s ease; letter-spacing: 0.02em;
+}
+.btn-primary { background: var(--green-mid); color: var(--white); }
+.btn-primary:hover { background: var(--green-dark); transform: translateY(-2px); box-shadow: 0 12px 30px rgba(45,110,53,0.35); }
+.btn-gold { background: var(--gold); color: var(--white); }
+.btn-gold:hover { background: #b8911e; transform: translateY(-2px); box-shadow: 0 12px 30px rgba(201,162,39,0.4); }
+.btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.6); }
+.btn-outline:hover { background: rgba(255,255,255,0.15); border-color: var(--white); }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+
+/* ── NAVBAR ── */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 0 24px; transition: all 0.4s ease;
+}
+#navbar.scrolled {
+  background: rgba(255,255,255,0.97); backdrop-filter: blur(20px);
+  box-shadow: 0 2px 30px rgba(0,0,0,0.08);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+}
+.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-icon {
+  width: 44px; height: 44px; background: var(--green-mid);
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-family: 'Syne', sans-serif; font-weight: 800; color: white; font-size: 14px;
+  letter-spacing: 0.5px;
+}
+.logo-text { line-height: 1; }
+.logo-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--green-dark); }
+.logo-name span { color: var(--gold); }
+.logo-sub { font-size: 10px; color: var(--gray-mid); letter-spacing: 0.12em; text-transform: uppercase; }
+.nav-links { display: flex; align-items: center; gap: 4px; }
+.nav-links a {
+  text-decoration: none; color: var(--gray-dark); font-weight: 500; font-size: 0.88rem;
+  padding: 8px 14px; border-radius: 8px; transition: all 0.2s;
+  position: relative;
+}
+.nav-links a:hover { color: var(--green-mid); background: rgba(74,155,84,0.08); }
+.nav-links a.active { color: var(--green-mid); }
+.nav-cta { display: flex; align-items: center; gap: 12px; }
+.nav-phone {
+  display: flex; align-items: center; gap: 8px; color: var(--green-dark);
+  font-weight: 600; font-size: 0.88rem; text-decoration: none;
+}
+.nav-phone svg { color: var(--green-mid); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+.hamburger span { width: 24px; height: 2px; background: var(--gray-dark); border-radius: 2px; transition: all 0.3s; }
+.mobile-menu {
+  display: none; position: fixed; top: 72px; left: 0; right: 0;
+  background: white; padding: 20px 24px; box-shadow: var(--shadow);
+  flex-direction: column; gap: 4px; z-index: 999;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  text-decoration: none; color: var(--gray-dark); font-weight: 500;
+  padding: 12px 16px; border-radius: 8px; transition: background 0.2s;
+}
+.mobile-menu a:hover { background: var(--gray-light); }
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--green-dark) 0%, #0f2e14 50%, #1a3d20 100%);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; padding-top: 72px;
+}
+.hero-pattern {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0);
+  background-size: 40px 40px;
+}
+.hero-blob {
+  position: absolute; width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(74,155,84,0.25) 0%, transparent 70%);
+  border-radius: 50%; top: -100px; right: -100px;
+  animation: blob-float 8s ease-in-out infinite;
+}
+.hero-blob-2 {
+  position: absolute; width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(201,162,39,0.15) 0%, transparent 70%);
+  border-radius: 50%; bottom: 0px; left: -50px;
+  animation: blob-float 10s ease-in-out infinite reverse;
+}
+@keyframes blob-float {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+.hero-inner {
+  position: relative; z-index: 2;
+  max-width: 1200px; margin: 0 auto; padding: 80px 24px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,162,39,0.2); color: var(--gold-light);
+  font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 6px 16px; border-radius: 100px; border: 1px solid rgba(201,162,39,0.3);
+  margin-bottom: 24px;
+}
+.hero-badge::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold-light); animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.5); } }
+.hero-title {
+  font-family: 'Syne', sans-serif; font-weight: 800;
+  font-size: clamp(2.4rem, 5vw, 3.8rem); color: var(--white); line-height: 1.1;
+  margin-bottom: 20px;
+}
+.hero-title span { color: var(--gold-light); }
+.hero-desc { color: rgba(255,255,255,0.7); font-size: 1.05rem; line-height: 1.75; margin-bottom: 36px; max-width: 480px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 48px; }
+.hero-stats { display: flex; gap: 32px; }
+.hero-stat { }
+.hero-stat-num { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; color: var(--gold-light); }
+.hero-stat-lbl { font-size: 0.78rem; color: rgba(255,255,255,0.55); letter-spacing: 0.06em; text-transform: uppercase; }
+.hero-right { position: relative; }
+.hero-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.hero-card {
+  background: rgba(255,255,255,0.07); backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.12); border-radius: var(--radius);
+  padding: 24px 20px; transition: all 0.3s;
+}
+.hero-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-4px); }
+.hero-card-icon {
+  width: 44px; height: 44px; background: var(--green-mid);
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  margin-bottom: 14px; font-size: 22px;
+}
+.hero-card h4 { font-family: 'Syne', sans-serif; font-size: 0.88rem; font-weight: 700; color: white; margin-bottom: 4px; }
+.hero-card p { font-size: 0.78rem; color: rgba(255,255,255,0.55); line-height: 1.5; }
+.hero-card.gold { border-color: rgba(201,162,39,0.3); background: rgba(201,162,39,0.1); }
+.hero-card.gold .hero-card-icon { background: var(--gold); }
+
+/* ── TRUST BAR ── */
+.trust-bar { background: var(--green-dark); padding: 20px 0; }
+.trust-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap; gap: 16px;
+}
+.trust-item { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.8); font-size: 0.85rem; }
+.trust-item svg { color: var(--gold); flex-shrink: 0; }
+.trust-sep { width: 1px; height: 28px; background: rgba(255,255,255,0.15); }
+
+/* ── SERVICES OVERVIEW ── */
+.service-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 48px; }
+.service-card {
+  background: var(--white); border-radius: var(--radius); padding: 32px 28px;
+  border: 1px solid rgba(0,0,0,0.07); transition: all 0.35s ease;
+  position: relative; overflow: hidden; cursor: pointer; text-decoration: none; display: block; color: inherit;
+}
+.service-card::before {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 4px;
+  background: var(--green-mid); transform: scaleX(0); transition: transform 0.3s;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-6px); border-color: transparent; }
+.service-icon {
+  width: 60px; height: 60px; border-radius: 16px; background: rgba(45,110,53,0.1);
+  display: flex; align-items: center; justify-content: center; font-size: 28px; margin-bottom: 20px;
+  transition: background 0.3s;
+}
+.service-card:hover .service-icon { background: var(--green-mid); }
+.service-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; color: var(--gray-dark); }
+.service-card p { font-size: 0.88rem; color: var(--gray-mid); line-height: 1.65; }
+.service-card .arrow {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 18px;
+  color: var(--green-mid); font-size: 0.85rem; font-weight: 600;
+  transition: gap 0.2s;
+}
+.service-card:hover .arrow { gap: 10px; }
+
+/* ── SERVICE DETAIL SECTIONS ── */
+.service-page { padding: 96px 0; }
+.service-page.alt { background: var(--cream); }
+.service-header { margin-bottom: 56px; }
+.service-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.service-detail-grid.reverse { direction: rtl; }
+.service-detail-grid.reverse > * { direction: ltr; }
+.service-img-wrap {
+  position: relative; border-radius: 24px; overflow: hidden;
+  aspect-ratio: 4/3; background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+  display: flex; align-items: center; justify-content: center;
+}
+.service-img-placeholder { font-size: 80px; opacity: 0.6; }
+.service-img-overlay {
+  position: absolute; bottom: 20px; left: 20px; right: 20px;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(10px);
+  border-radius: 12px; padding: 16px 20px; color: white;
+}
+.service-img-overlay span { display: block; font-size: 0.78rem; opacity: 0.7; }
+.service-img-overlay strong { font-family: 'Syne', sans-serif; font-size: 1.05rem; }
+.service-list { list-style: none; margin: 24px 0; }
+.service-list li {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,0.06); font-size: 0.92rem; color: var(--gray-dark);
+}
+.service-list li:last-child { border-bottom: none; }
+.service-list li::before {
+  content: '✓'; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--green-light); color: white; display: flex; align-items: center;
+  justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0;
+}
+.sub-services { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.sub-card {
+  background: var(--white); border-radius: 12px; padding: 20px;
+  border: 1px solid rgba(0,0,0,0.07);
+}
+.sub-card h5 { font-size: 0.88rem; font-weight: 700; margin-bottom: 6px; color: var(--green-dark); }
+.sub-card p { font-size: 0.80rem; color: var(--gray-mid); line-height: 1.55; }
+
+/* ── WHY US ── */
+.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-top: 48px; }
+.why-card {
+  text-align: center; padding: 36px 24px;
+  background: var(--white); border-radius: var(--radius);
+  border: 1px solid rgba(0,0,0,0.06); transition: box-shadow 0.3s;
+}
+.why-card:hover { box-shadow: var(--shadow); }
+.why-num {
+  font-family: 'Syne', sans-serif; font-size: 3rem; font-weight: 800;
+  color: rgba(45,110,53,0.12); line-height: 1; margin-bottom: 8px;
+}
+.why-icon { font-size: 2.2rem; margin-bottom: 14px; }
+.why-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+.why-card p { font-size: 0.83rem; color: var(--gray-mid); line-height: 1.6; }
+
+/* ── TESTIMONIALS ── */
+.testimonials-wrap { overflow: hidden; position: relative; }
+.testimonials-track { display: flex; gap: 24px; padding: 8px 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.testimonials-track::-webkit-scrollbar { display: none; }
+.testimonial-card {
+  min-width: 320px; background: var(--white); border-radius: var(--radius);
+  padding: 28px; border: 1px solid rgba(0,0,0,0.08); scroll-snap-align: start;
+  flex-shrink: 0;
+}
+.testimonial-stars { color: var(--gold); font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+.testimonial-text { font-size: 0.9rem; color: var(--gray-dark); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+.testimonial-author { display: flex; align-items: center; gap: 12px; }
+.testimonial-avatar {
+  width: 40px; height: 40px; border-radius: 50%; background: var(--green-mid);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-weight: 700; font-size: 0.85rem;
+}
+.testimonial-name { font-weight: 600; font-size: 0.88rem; }
+.testimonial-role { font-size: 0.78rem; color: var(--gray-mid); }
+
+/* ── GALLERY ── */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto;
+  gap: 16px; margin-top: 48px;
+}
+.gallery-item {
+  border-radius: 12px; overflow: hidden; position: relative;
+  background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+  aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center;
+  font-size: 48px; cursor: pointer; transition: transform 0.3s;
+}
+.gallery-item:hover { transform: scale(1.02); }
+.gallery-item.large { grid-column: span 2; aspect-ratio: 16/9; }
+.gallery-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.7)); padding: 16px;
+  color: white; font-size: 0.85rem; font-weight: 500;
+}
+
+/* ── CONTACT ── */
+.contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 48px; margin-top: 48px; }
+.contact-info h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 24px; }
+.contact-item { display: flex; gap: 16px; margin-bottom: 28px; }
+.contact-icon {
+  width: 48px; height: 48px; background: rgba(45,110,53,0.1);
+  border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.contact-item-text h5 { font-weight: 600; margin-bottom: 4px; font-size: 0.9rem; }
+.contact-item-text a, .contact-item-text p { color: var(--gray-mid); font-size: 0.88rem; text-decoration: none; line-height: 1.6; }
+.contact-item-text a:hover { color: var(--green-mid); }
+.contact-social { display: flex; gap: 12px; margin-top: 32px; }
+.social-btn {
+  width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(0,0,0,0.1);
+  display: flex; align-items: center; justify-content: center; font-size: 18px;
+  text-decoration: none; transition: all 0.2s;
+}
+.social-btn:hover { background: var(--green-mid); border-color: var(--green-mid); transform: translateY(-2px); }
+.contact-form { background: var(--gray-light); border-radius: 20px; padding: 36px; }
+.contact-form h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 28px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 0.83rem; font-weight: 500; margin-bottom: 6px; color: var(--gray-dark); }
+.form-group input, .form-group select, .form-group textarea {
+  width: 100%; padding: 12px 16px; border-radius: 10px; font-family: 'DM Sans', sans-serif;
+  border: 1.5px solid rgba(0,0,0,0.1); background: white; font-size: 0.9rem;
+  transition: border-color 0.2s; outline: none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  border-color: var(--green-mid);
+}
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+/* ── MAP ── */
+.map-section { background: var(--green-dark); padding: 60px 0; }
+.map-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 24px;
+  display: grid; grid-template-columns: 1fr 2fr; gap: 40px; align-items: center;
+}
+.map-text h3 { font-size: 1.5rem; font-weight: 800; color: white; margin-bottom: 12px; }
+.map-text p { color: rgba(255,255,255,0.65); font-size: 0.9rem; line-height: 1.7; margin-bottom: 20px; }
+.map-frame {
+  border-radius: 16px; overflow: hidden; height: 280px;
+  background: rgba(255,255,255,0.08); display: flex; align-items: center;
+  justify-content: center; color: rgba(255,255,255,0.4); font-size: 0.9rem;
+}
+.map-frame iframe { width: 100%; height: 100%; border: none; }
+
+/* ── PROMO BANNER ── */
+.promo-section {
+  background: linear-gradient(135deg, var(--gold) 0%, #a07818 100%);
+  padding: 56px 0; text-align: center;
+}
+.promo-section h2 { font-size: 2rem; font-weight: 800; color: white; margin-bottom: 8px; }
+.promo-section p { color: rgba(255,255,255,0.85); font-size: 1rem; margin-bottom: 28px; }
+.promo-prices { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; margin-bottom: 32px; }
+.promo-price {
+  background: rgba(255,255,255,0.15); border-radius: 12px; padding: 16px 28px;
+  border: 1px solid rgba(255,255,255,0.25); color: white; text-align: center;
+}
+.promo-price .price-type { font-size: 0.8rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 0.06em; }
+.promo-price .price-amt { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 800; }
+.promo-price .price-unit { font-size: 0.78rem; opacity: 0.7; }
+
+/* ── FOOTER ── */
+footer {
+  background: #0d1f10; color: rgba(255,255,255,0.75); padding: 64px 0 0;
+}
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 48px; }
+.footer-brand p { font-size: 0.85rem; line-height: 1.75; max-width: 280px; margin-top: 16px; }
+.footer-col h5 {
+  font-family: 'Syne', sans-serif; font-size: 0.88rem; font-weight: 700;
+  color: white; text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 18px;
+}
+.footer-col a { display: block; text-decoration: none; color: rgba(255,255,255,0.55); font-size: 0.85rem; margin-bottom: 10px; transition: color 0.2s; }
+.footer-col a:hover { color: var(--gold-light); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.08); padding: 20px 0;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-bottom p { font-size: 0.8rem; }
+.footer-bottom span { color: var(--gold); }
+
+/* ── WHATSAPP FLOAT ── */
+.wa-float {
+  position: fixed; bottom: 28px; right: 28px; z-index: 999;
+  width: 58px; height: 58px; border-radius: 50%;
+  background: #25d366; display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 24px rgba(37,211,102,0.45); transition: transform 0.3s;
+  text-decoration: none; animation: wa-bounce 3s ease-in-out infinite;
+}
+.wa-float:hover { transform: scale(1.1); animation: none; }
+@keyframes wa-bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.wa-float svg { width: 28px; height: 28px; fill: white; }
+
+/* ── ANIMATIONS ── */
+.fade-up { opacity: 0; transform: translateY(30px); transition: all 0.6s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+  .hero-right { display: none; }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .section { padding: 64px 0; }
+  .nav-links, .nav-phone { display: none; }
+  .hamburger { display: flex; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .service-detail-grid { grid-template-columns: 1fr; }
+  .service-detail-grid.reverse { direction: ltr; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .map-inner { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .trust-sep { display: none; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-item.large { grid-column: span 2; }
+  .sub-services { grid-template-columns: 1fr; }
+  .hero-stats { gap: 20px; }
+}
+@media (max-width: 480px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item.large { grid-column: span 1; }
+  .promo-prices { flex-direction: column; align-items: center; }
+  .grid-4 { grid-template-columns: 1fr; }
+}
+
+/* ── SECTION TABS NAV ── */
+.page-nav { background: var(--green-dark); padding: 0; position: sticky; top: 72px; z-index: 100; }
+.page-nav-inner {
+  max-width: 1200px; margin: 0 auto; padding: 0 24px;
+  display: flex; overflow-x: auto; scrollbar-width: none; gap: 0;
+}
+.page-nav-inner::-webkit-scrollbar { display: none; }
+.page-nav a {
+  text-decoration: none; color: rgba(255,255,255,0.6); font-size: 0.82rem;
+  font-weight: 500; padding: 16px 20px; border-bottom: 3px solid transparent;
+  transition: all 0.2s; white-space: nowrap;
+}
+.page-nav a:hover, .page-nav a.active { color: white; border-bottom-color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="logo">
+      <div class="logo-icon">GHN</div>
+      <div class="logo-text">
+        <div class="logo-name">GHN <span>PRO</span></div>
+        <div class="logo-sub">Hygiène · Propreté · Sécurité</div>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a href="#hero" class="active">Accueil</a>
+      <a href="#services">Services</a>
+      <a href="#jardinage">Jardinage</a>
+      <a href="#nettoyage">Nettoyage</a>
+      <a href="#piscines">Piscines</a>
+      <a href="#hygiene">Hygiène</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-cta">
+      <a href="tel:0660101404" class="nav-phone">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.22 12 19.79 19.79 0 011.17 3.4 2 2 0 013.15 1.2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 9.09a16 16 0 006.29 6.29l1.46-1.46a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        06 60 10 14 04
+      </a>
+      <a href="#contact" class="btn btn-primary">Devis Gratuit</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" onclick="closeMenu()">🏠 Accueil</a>
+  <a href="#services" onclick="closeMenu()">📋 Nos Services</a>
+  <a href="#jardinage" onclick="closeMenu()">🌿 Jardinage</a>
+  <a href="#nettoyage" onclick="closeMenu()">🧹 Nettoyage</a>
+  <a href="#piscines" onclick="closeMenu()">🏊 Piscines</a>
+  <a href="#hygiene" onclick="closeMenu()">🛡️ Hygiène & Sécurité</a>
+  <a href="#contact" onclick="closeMenu()">📞 Contact</a>
+  <a href="tel:0660101404" style="color:#2d6e35;font-weight:700;">📲 06 60 10 14 04</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-blob"></div>
+  <div class="hero-blob-2"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-badge">✦ Experts certifiés au Maroc</div>
+      <h1 class="hero-title">
+        Votre Partenaire<br>pour un Environnement<br><span>Sain & Sécurisé</span>
+      </h1>
+      <p class="hero-desc">
+        GHN PRO est votre référence en hygiène, propreté et sécurité à Casablanca. Dératisation, désinsectisation, nettoyage professionnel, traitement des piscines et jardinage — des solutions complètes pour particuliers et professionnels.
+      </p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-gold">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+          Devis Gratuit
+        </a>
+        <a href="tel:0660101404" class="btn btn-outline">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.22 12 19.79 19.79 0 011.17 3.4 2 2 0 013.15 1.2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 9.09a16 16 0 006.29 6.29l1.46-1.46a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Appelez Maintenant
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">+10</div>
+          <div class="hero-stat-lbl">Ans d'expérience</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">2000+</div>
+          <div class="hero-stat-lbl">Clients satisfaits</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">7</div>
+          <div class="hero-stat-lbl">Services premium</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-cards">
+        <div class="hero-card">
+          <div class="hero-card-icon">🐀</div>
+          <h4>Dératisation</h4>
+          <p>Élimination efficace des rats, souris et rongeurs</p>
+        </div>
+        <div class="hero-card gold">
+          <div class="hero-card-icon">🏊</div>
+          <h4>Piscines</h4>
+          <p>Traitement & nettoyage professionnel</p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">🌿</div>
+          <h4>Jardinage</h4>
+          <p>Espaces verts soignés toute l'année</p>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">🧹</div>
+          <h4>Nettoyage</h4>
+          <p>Vitres, marbres & surfaces professionnelles</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRUST BAR ── -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      Intervention Rapide & Garantie
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>
+      Produits Éco-Responsables
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+      Satisfaction Client 100%
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      Équipe Qualifiée & Formée
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      Partout au Maroc
+    </div>
+  </div>
+</div>
+
+<!-- ── PAGE NAV ── -->
+<nav class="page-nav">
+  <div class="page-nav-inner">
+    <a href="#services">Nos Services</a>
+    <a href="#jardinage">Jardinage</a>
+    <a href="#nettoyage">Nettoyage</a>
+    <a href="#piscines">Piscines</a>
+    <a href="#hygiene">Hygiène & Sécurité</a>
+    <a href="#why">Pourquoi Nous</a>
+    <a href="#testimonials">Témoignages</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ── SERVICES OVERVIEW ── -->
+<section id="services" class="section">
+  <div class="container">
+    <div class="fade-up">
+      <div class="badge">Nos Expertises</div>
+      <h2 class="section-title">Des Services Professionnels<br><span>Complets & Fiables</span></h2>
+      <p class="section-sub">GHN PRO vous offre une gamme complète de services d'hygiène, de propreté et d'entretien pour répondre à tous vos besoins résidentiels et professionnels.</p>
+    </div>
+    <div class="service-grid">
+      <a href="#hygiene" class="service-card fade-up stagger-1">
+        <div class="service-icon">🐀</div>
+        <h3>Dératisation</h3>
+        <p>Élimination efficace et durable des rats, souris et rongeurs avec des produits homologués et sécurisés.</p>
+        <span class="arrow">En savoir plus →</span>
+      </a>
+      <a href="#hygiene" class="service-card fade-up stagger-2">
+        <div class="service-icon">🪳</div>
+        <h3>Désinsectisation</h3>
+        <p>Traitement anti-cafards, fourmis, puces, punaises, mouches et tous types d'insectes nuisibles.</p>
+        <span class="arrow">En savoir plus →</span>
+      </a>
+      <a href="#hygiene" class="service-card fade-up stagger-3">
+        <div class="service-icon">🧪</div>
+        <h3>Désinfection</h3>
+        <p>Élimination des bactéries, virus et mauvaises odeurs pour un environnement sain et sécurisé.</p>
+        <span class="arrow">En savoir plus →</span>
+      </a>
+      <a href="#nettoyage" class="service-card fade-up stagger-1">
+        <div class="service-icon">🪟</div>
+        <h3>Nettoyage des Vitres</h3>
+        <p>Nettoyage professionnel des vitres, façades vitrées, vérandas et surfaces en verre pour une image impeccable.</p>
+        <span class="arrow">En savoir plus →</span>
+      </a>
+      <a href="#nettoyage" class="service-card fade-up stagger-2">
+        <div class="service-icon">💎</div>
+        <h3>Cristallisation du Marbre</h3>
+        <p>Redonnez brillance, éclat et élégance à vos sols en marbre grâce à notre technique professionnelle.</p>
+        <span class="arrow">En savoir plus →</span>
+      </a>
+      <a href="#piscines" class="service-card fade-up stagger-3">
+        <div class="service-icon">🏊</div>
+        <h3>Traitement des Piscines</h3>
+        <p>Nettoyage complet, analyse de l'eau, filtration et traitement chimique pour une eau cristalline et sécurisée.</p>
+        <span class="arrow">En savoir plus →</span>
+      </a>
+      <a href="#jardinage" class="service-card fade-up stagger-1">
+        <div class="service-icon">🌿</div>
+        <h3>Jardinage & Espaces Verts</h3>
+        <p>Entretien de jardins, tonte de pelouse, taille des haies et création d'espaces verts pour un cadre agréable.</p>
+        <span class="arrow">En savoir plus →</span>
+      </a>
+      <a href="#hygiene" class="service-card fade-up stagger-2">
+        <div class="service-icon">💨</div>
+        <h3>Fumigation</h3>
+        <p>Traitement par fumigation pour une désinfection totale et efficace de vos locaux commerciaux et résidentiels.</p>
+        <span class="arrow">En savoir plus →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── JARDINAGE ── -->
+<section id="jardinage" class="service-page alt">
+  <div class="container">
+    <div class="service-header fade-up">
+      <div class="badge">Service Premium</div>
+      <h2 class="section-title">Jardinage &<br><span>Espaces Verts</span></h2>
+      <p class="section-sub">Un jardin propre, soigné et agréable toute l'année ! Confiez vos espaces verts à des professionnels passionnés et exigeants.</p>
+    </div>
+    <div class="service-detail-grid fade-up">
+      <div>
+        <h3 style="font-size:1.4rem;font-weight:700;margin-bottom:16px;color:var(--green-dark)">Des Espaces Verts qui Vous Ressemblent</h3>
+        <p style="color:var(--gray-mid);line-height:1.75;margin-bottom:20px">GHN PRO prend en charge l'entretien complet de vos jardins, pelouses et espaces verts. Notre équipe qualifiée utilise du matériel professionnel pour des résultats garantis et durables, tout au long de l'année.</p>
+        <ul class="service-list">
+          <li>Tonte de pelouse et entretien régulier</li>
+          <li>Taille des haies, arbustes et arbres</li>
+          <li>Désherbage et nettoyage des jardins</li>
+          <li>Plantation de fleurs, arbres et gazon</li>
+          <li>Arrosage et maintenance régulière</li>
+          <li>Nettoyage après travaux de jardinage</li>
+          <li>Création et aménagement d'espaces verts</li>
+          <li>Entretien des espaces verts de copropriétés</li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+          <a href="#contact" class="btn btn-primary">Demander un Devis</a>
+          <a href="tel:0660101404" class="btn" style="background:var(--gray-light);color:var(--gray-dark)">06 60 10 14 04</a>
+        </div>
+      </div>
+      <div class="service-img-wrap">
+        <div class="service-img-placeholder">🌿</div>
+        <div class="service-img-overlay">
+          <span>Service disponible à</span>
+          <strong>Casablanca & Toutes les Régions</strong>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:48px">
+      <h4 style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:24px;color:var(--gray-dark)">Nous intervenons pour :</h4>
+      <div class="sub-services">
+        <div class="sub-card">
+          <h5>🏠 Résidences & Villas</h5>
+          <p>Entretien personnalisé de vos jardins privés avec un suivi régulier adapté à vos besoins.</p>
+        </div>
+        <div class="sub-card">
+          <h5>🏢 Copropriétés</h5>
+          <p>Gestion professionnelle des espaces verts communs avec contrats d'entretien sur mesure.</p>
+        </div>
+        <div class="sub-card">
+          <h5>🏨 Hôtels & Restaurants</h5>
+          <p>Valorisation de vos espaces extérieurs pour offrir une image premium à vos clients.</p>
+        </div>
+        <div class="sub-card">
+          <h5>🏭 Entreprises & Industries</h5>
+          <p>Entretien des zones vertes de vos sites industriels et espaces professionnels.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NETTOYAGE ── -->
+<section id="nettoyage" class="service-page">
+  <div class="container">
+    <div class="service-header fade-up">
+      <div class="badge">Nettoyage Professionnel</div>
+      <h2 class="section-title">Nettoyage des Vitres,<br><span>Cristaux & Marbres</span></h2>
+      <p class="section-sub">Des surfaces impeccables pour une image claire et professionnelle. Transparence, brillance et protection garanties.</p>
+    </div>
+    <div class="service-detail-grid reverse fade-up">
+      <div>
+        <h3 style="font-size:1.4rem;font-weight:700;margin-bottom:16px;color:var(--green-dark)">L'Excellence du Nettoyage Professionnel</h3>
+        <p style="color:var(--gray-mid);line-height:1.75;margin-bottom:20px">GHN PRO propose des services de nettoyage haut de gamme pour vitres, surfaces cristal et sols en marbre. Nos techniciens certifiés utilisent des équipements adaptés et des produits écologiques non agressifs pour des résultats impeccables.</p>
+        <ul class="service-list">
+          <li>Nettoyage des fenêtres, baies vitrées et façades</li>
+          <li>Nettoyage des cristaux, miroirs et lustres</li>
+          <li>Cristallisation et polissage du marbre</li>
+          <li>Nettoyage industriel de halls d'immeubles</li>
+          <li>Entretien des bureaux et commerces</li>
+          <li>Nettoyage haute pression de façades</li>
+          <li>Décapage et protection de surfaces</li>
+          <li>Nettoyage de vérandas et verrières</li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+          <a href="#contact" class="btn btn-primary">Demander un Devis</a>
+          <a href="tel:0660101404" class="btn" style="background:var(--gray-light);color:var(--gray-dark)">06 60 10 14 04</a>
+        </div>
+      </div>
+      <div class="service-img-wrap" style="background:linear-gradient(135deg,#1a3a5c,#2d6e9e)">
+        <div class="service-img-placeholder">🪟</div>
+        <div class="service-img-overlay">
+          <span>Résultats garantis</span>
+          <strong>Transparence Impeccable</strong>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:48px">
+      <h4 style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:24px;color:var(--gray-dark)">Cristallisation du Marbre — Avant / Après :</h4>
+      <div class="sub-services">
+        <div class="sub-card">
+          <h5>✨ Éclat Naturel Retrouvé</h5>
+          <p>Ravive la brillance d'origine de votre marbre avec un traitement professionnel adapté.</p>
+        </div>
+        <div class="sub-card">
+          <h5>🛡️ Protection Durable</h5>
+          <p>Forme une barrière protectrice contre l'usure, les taches et l'humidité.</p>
+        </div>
+        <div class="sub-card">
+          <h5>⏱️ Résistance & Longévité</h5>
+          <p>Prolonge la durée de vie de vos sols et facilite leur entretien quotidien.</p>
+        </div>
+        <div class="sub-card">
+          <h5>🔧 Technique Professionnelle</h5>
+          <p>Un processus efficace réalisé avec des produits et équipements certifiés.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PISCINES ── -->
+<section id="piscines" class="service-page alt">
+  <div class="container">
+    <div class="service-header fade-up">
+      <div class="badge">Traitement & Entretien</div>
+      <h2 class="section-title">Traitement & Nettoyage<br><span>Professionnel des Piscines</span></h2>
+      <p class="section-sub">Eau saine, transparente et sécurisée pour vous et votre famille. Des solutions complètes pour l'entretien de vos piscines.</p>
+    </div>
+    <div class="service-detail-grid fade-up">
+      <div>
+        <h3 style="font-size:1.4rem;font-weight:700;margin-bottom:16px;color:var(--green-dark)">Une Eau Propre et Saine 100% Sécurisée</h3>
+        <p style="color:var(--gray-mid);line-height:1.75;margin-bottom:20px">Notre équipe spécialisée assure le nettoyage complet et le traitement chimique de vos piscines avec des équipements performants et des produits professionnels éco-responsables. Nous garantissons une eau cristalline et saine tout au long de la saison.</p>
+        <ul class="service-list">
+          <li>Nettoyage complet du bassin et des parois</li>
+          <li>Analyse et équilibre chimique de l'eau</li>
+          <li>Contrôle du pH, taux de chlore et équilibre minéral</li>
+          <li>Aspiration et brossage du fond et des escaliers</li>
+          <li>Nettoyage et vérification du système de filtration</li>
+          <li>Traitement anti-algues et désinfection</li>
+          <li>Contrats d'entretien réguliers personnalisés</li>
+          <li>Intervention d'urgence disponible</li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+          <a href="#contact" class="btn btn-primary">Demander un Devis</a>
+          <a href="tel:0660101404" class="btn" style="background:var(--gray-light);color:var(--gray-dark)">06 60 10 14 04</a>
+        </div>
+      </div>
+      <div class="service-img-wrap" style="background:linear-gradient(135deg,#0a3d62,#1a7abf)">
+        <div class="service-img-placeholder">🏊</div>
+        <div class="service-img-overlay">
+          <span>Eau propre garantie</span>
+          <strong>Eau Saine & 100% Sécurisée</strong>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:48px;background:var(--white);border-radius:20px;padding:36px">
+      <h4 style="font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:24px;color:var(--gray-dark)">Nos Services de Traitement des Piscines :</h4>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px">
+        <div class="sub-card">
+          <h5>🧹 Nettoyage Complet</h5>
+          <p>Élimination des feuilles, débris, impuretés, ligne d'eau et parois.</p>
+        </div>
+        <div class="sub-card">
+          <h5>🧪 Analyse de l'Eau</h5>
+          <p>Contrôle du pH, taux de chlore et équilibre minéral complet.</p>
+        </div>
+        <div class="sub-card">
+          <h5>⚙️ Filtration Optimale</h5>
+          <p>Nettoyage des filtres, vérification des pompes, performance garantie.</p>
+        </div>
+        <div class="sub-card">
+          <h5>🛡️ Traitement & Désinfection</h5>
+          <p>Désinfection efficace, anti-algues & bactéries, eau cristalline durable.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HYGIENE / PEST CONTROL ── -->
+<section id="hygiene" class="service-page">
+  <div class="container">
+    <div class="service-header fade-up">
+      <div class="badge">Hygiène & Sécurité</div>
+      <h2 class="section-title">Dératisation, Désinsectisation<br><span>& Désinfection</span></h2>
+      <p class="section-sub">Éliminer les nuisibles, protéger votre santé — notre priorité ! Intervention rapide, discrète et garantie partout au Maroc.</p>
+    </div>
+    <div class="service-detail-grid reverse fade-up">
+      <div>
+        <h3 style="font-size:1.4rem;font-weight:700;margin-bottom:16px;color:var(--green-dark)">Votre Spécialiste en Hygiène & Sécurité</h3>
+        <p style="color:var(--gray-mid);line-height:1.75;margin-bottom:20px">Les nuisibles menacent votre santé, vos biens et votre tranquillité. GHN PRO intervient rapidement et discrètement avec des solutions efficaces et durables, en utilisant des produits homologués respectueux des normes d'hygiène et de sécurité.</p>
+        <ul class="service-list">
+          <li>Dératisation — Élimination rats, souris, rongeurs</li>
+          <li>Désinsectisation — Cafards, fourmis, puces, punaises</li>
+          <li>Désinfection — Bactéries, virus, mauvaises odeurs</li>
+          <li>Fumigation — Traitement total de vos locaux</li>
+          <li>Protection durable avec produits sécurisés</li>
+          <li>Respect des normes d'hygiène internationales</li>
+          <li>Diagnostic gratuit avant intervention</li>
+          <li>Contrats d'entretien préventif disponibles</li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+          <a href="#contact" class="btn btn-primary">Devis Gratuit</a>
+          <a href="tel:0660101404" class="btn" style="background:var(--gray-light);color:var(--gray-dark)">Appel d'urgence</a>
+        </div>
+      </div>
+      <div class="service-img-wrap" style="background:linear-gradient(135deg,#1a2d1a,#2d4a2d)">
+        <div class="service-img-placeholder">🛡️</div>
+        <div class="service-img-overlay">
+          <span>Intervention partout au Maroc</span>
+          <strong>Résultats Garantis 100%</strong>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:48px">
+      <div class="sub-services">
+        <div class="sub-card" style="border-left:4px solid var(--green-mid)">
+          <h5>🐀 Dératisation</h5>
+          <p>Élimination complète des rats, souris et rongeurs avec pose de pièges et traitements chimiques sécurisés. Protection durable et suivi post-intervention.</p>
+        </div>
+        <div class="sub-card" style="border-left:4px solid var(--gold)">
+          <h5>🪳 Désinsectisation</h5>
+          <p>Traitement ciblé contre cafards, fourmis, puces, punaises de lit, mouches et moustiques. Méthodes adaptées à chaque type de nuisible.</p>
+        </div>
+        <div class="sub-card" style="border-left:4px solid var(--green-light)">
+          <h5>🧪 Désinfection</h5>
+          <p>Élimination des bactéries, virus, champignons et mauvaises odeurs. Idéal pour restaurants, hôtels, établissements de santé et espaces publics.</p>
+        </div>
+        <div class="sub-card" style="border-left:4px solid #888">
+          <h5>💨 Fumigation</h5>
+          <p>Traitement par brumisation ou thermique pour une désinfection totale de vos locaux. Efficace contre tous types de nuisibles et micro-organismes.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROMO ── -->
+<div class="promo-section">
+  <div class="container">
+    <h2>🎯 Promotion Spéciale — Offre Limitée</h2>
+    <p>Traitement complet Dératisation + Désinsectisation + Désinfection</p>
+    <div class="promo-prices">
+      <div class="promo-price">
+        <div class="price-type">🏢 Appartement</div>
+        <div class="price-amt">800 <span style="font-size:1rem">DH</span></div>
+        <div class="price-unit">Traitement complet</div>
+      </div>
+      <div class="promo-price">
+        <div class="price-type">🏠 Villa</div>
+        <div class="price-amt">1 400 <span style="font-size:1rem">DH</span></div>
+        <div class="price-unit">Traitement complet</div>
+      </div>
+      <div class="promo-price">
+        <div class="price-type">🏪 Local Commercial</div>
+        <div class="price-amt" style="font-size:1.2rem;margin-top:8px">Prix à Discuter</div>
+        <div class="price-unit">Sur devis personnalisé</div>
+      </div>
+    </div>
+    <a href="#contact" class="btn btn-primary" style="background:var(--green-dark);font-size:1rem;padding:16px 40px">
+      Réserver Maintenant →
+    </a>
+  </div>
+</div>
+
+<!-- ── WHY US ── -->
+<section id="why" class="section section-alt">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:8px" class="fade-up">
+      <div class="badge" style="margin:0 auto 16px">Pourquoi Choisir GHN PRO</div>
+      <h2 class="section-title">Ce Qui Nous <span>Distingue</span></h2>
+      <p class="section-sub" style="margin:0 auto">Des années d'expérience, une équipe dédiée et un engagement total envers la satisfaction de nos clients.</p>
+    </div>
+    <div class="why-grid" style="margin-top:48px">
+      <div class="why-card fade-up stagger-1">
+        <div class="why-icon">⚡</div>
+        <h4>Intervention Rapide</h4>
+        <p>Nous intervenons dans les meilleurs délais pour répondre à vos urgences à Casablanca et partout au Maroc.</p>
+      </div>
+      <div class="why-card fade-up stagger-2">
+        <div class="why-icon">🌱</div>
+        <h4>Produits Écologiques</h4>
+        <p>Nous utilisons exclusivement des produits certifiés, éco-responsables et sans danger pour votre famille.</p>
+      </div>
+      <div class="why-card fade-up stagger-3">
+        <div class="why-icon">🏆</div>
+        <h4>Résultats Garantis</h4>
+        <p>Chaque intervention est suivie d'un contrôle qualité rigoureux. Votre satisfaction est notre engagement.</p>
+      </div>
+      <div class="why-card fade-up stagger-4">
+        <div class="why-icon">👨‍🔧</div>
+        <h4>Équipe Certifiée</h4>
+        <p>Nos techniciens sont formés, certifiés et expérimentés. +10 ans d'expertise dans l'hygiène professionnelle.</p>
+      </div>
+      <div class="why-card fade-up stagger-1">
+        <div class="why-icon">📋</div>
+        <h4>Devis Gratuit</h4>
+        <p>Évaluation gratuite et sans engagement. Un conseiller vous contacte rapidement pour établir votre devis.</p>
+      </div>
+      <div class="why-card fade-up stagger-2">
+        <div class="why-icon">🔒</div>
+        <h4>Discrétion Totale</h4>
+        <p>Interventions discrètes et professionnelles, respectueuses de votre vie privée et de vos activités.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="fade-up">
+      <div class="badge">Témoignages Clients</div>
+      <h2 class="section-title">Ce Que Disent<br><span>Nos Clients</span></h2>
+    </div>
+    <div class="testimonials-wrap" style="margin-top:40px">
+      <div class="testimonials-track fade-up">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Excellent service ! L'équipe de GHN PRO a traité notre restaurant en moins de 2 heures. Discrets, professionnels et efficaces. Aucun nuisible depuis l'intervention !"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">KA</div>
+            <div>
+              <div class="testimonial-name">Karim Alaoui</div>
+              <div class="testimonial-role">Restaurateur, Casablanca</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Notre piscine n'avait jamais été aussi propre. GHN PRO intervient chaque semaine pour l'entretien. Eau cristalline, service impeccable. Je recommande vivement !"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SB</div>
+            <div>
+              <div class="testimonial-name">Samira Benali</div>
+              <div class="testimonial-role">Propriétaire de villa, Ain Diab</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Le cristallisage du marbre dans notre hôtel est vraiment impressionnant. Les sols brillent comme neufs. Une équipe très sérieuse qui respecte les délais et la qualité."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">MO</div>
+            <div>
+              <div class="testimonial-name">Mohamed Ouali</div>
+              <div class="testimonial-role">Directeur Hôtel, Casablanca</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Notre jardin de copropriété est entretenu par GHN PRO depuis 2 ans. Toujours impeccable, à l'heure et professionnel. Les résidents sont ravis. Contrat renouvelé !"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">FH</div>
+            <div>
+              <div class="testimonial-name">Fatima Hamdouni</div>
+              <div class="testimonial-role">Syndic de copropriété, Maarif</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">★★★★☆</div>
+          <p class="testimonial-text">"Intervention rapide pour la désinsectisation de nos bureaux. Résultats visibles dès le lendemain. Produits sans odeur désagréable. Je ferai de nouveau appel à leurs services."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">YZ</div>
+            <div>
+              <div class="testimonial-name">Youssef Ziani</div>
+              <div class="testimonial-role">Directeur d'entreprise, Casa Finance City</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="fade-up">
+      <div class="badge">Galerie</div>
+      <h2 class="section-title">Nos <span>Réalisations</span></h2>
+      <p class="section-sub">Découvrez quelques-uns de nos travaux et interventions réalisés pour nos clients résidentiels et professionnels.</p>
+    </div>
+    <div class="gallery-grid fade-up">
+      <div class="gallery-item large" style="background:linear-gradient(135deg,#1a2d1a,#3a7040)">
+        <span>🌿</span>
+        <div class="gallery-label">Jardinage & Espaces Verts — Avant / Après</div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#0a3d62,#1a7abf)">
+        <span>🏊</span>
+        <div class="gallery-label">Traitement Piscine</div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#1c1c1c,#2d6e35)">
+        <span>🛡️</span>
+        <div class="gallery-label">Dératisation Professionnelle</div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#2d1a5c,#5c3a9e)">
+        <span>🪟</span>
+        <div class="gallery-label">Nettoyage Vitres — Immeuble</div>
+      </div>
+      <div class="gallery-item large" style="background:linear-gradient(135deg,#3d2a1a,#9e6a2d)">
+        <span>💎</span>
+        <div class="gallery-label">Cristallisation du Marbre — Hall d'hôtel</div>
+      </div>
+      <div class="gallery-item" style="background:linear-gradient(135deg,#1a3d1a,#4a9b54)">
+        <span>🧪</span>
+        <div class="gallery-label">Désinfection Locaux</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="fade-up">
+      <div class="badge">Contactez-Nous</div>
+      <h2 class="section-title">Demandez Votre<br><span>Devis Gratuit</span></h2>
+      <p class="section-sub">Notre équipe vous répond rapidement. Intervention dans les meilleurs délais à Casablanca et dans toutes les régions du Maroc.</p>
+    </div>
+    <div class="contact-grid fade-up">
+      <div class="contact-info">
+        <h3>Nos Coordonnées</h3>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-item-text">
+            <h5>Adresse</h5>
+            <p>46 Boulevard de la Corniche<br>Casablanca, Maroc</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-item-text">
+            <h5>Téléphone</h5>
+            <a href="tel:0660101404">06 60 10 14 04</a><br>
+            <a href="tel:0660100511">06 60 10 05 11</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-item-text">
+            <h5>Email</h5>
+            <a href="mailto:info.ghnpro@gmail.com">info.ghnpro@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-item-text">
+            <h5>Horaires</h5>
+            <p>Lun – Sam : 8h00 – 19h00<br>Dimanche : Fermé</p>
+          </div>
+        </div>
+        <div class="contact-social">
+          <a href="https://web.facebook.com/profile.php?id=61576533415444" target="_blank" class="social-btn" title="Facebook">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/info.hnpro/" target="_blank" class="social-btn" title="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://wa.me/212660101404" target="_blank" class="social-btn" title="WhatsApp" style="background:#25d366;border-color:#25d366;color:white">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+        <div style="margin-top:32px;background:linear-gradient(135deg,var(--green-dark),var(--green-mid));border-radius:16px;padding:24px;color:white">
+          <h4 style="font-size:1rem;font-weight:700;margin-bottom:8px">Intervention Partout au Maroc</h4>
+          <p style="font-size:0.85rem;opacity:0.8;line-height:1.65">Casablanca · Rabat · Marrakech · Tanger · Agadir · Fès et toutes les régions du Royaume.</p>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Envoyez-Nous Votre Demande</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Prénom & Nom *</label>
+            <input type="text" placeholder="Votre nom complet">
+          </div>
+          <div class="form-group">
+            <label>Téléphone *</label>
+            <input type="tel" placeholder="06 XX XX XX XX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="votre@email.com">
+        </div>
+        <div class="form-group">
+          <label>Service Souhaité *</label>
+          <select>
+            <option value="">Choisissez un service</option>
+            <option>Dératisation</option>
+            <option>Désinsectisation</option>
+            <option>Désinfection</option>
+            <option>Fumigation</option>
+            <option>Nettoyage des Vitres</option>
+            <option>Cristallisation du Marbre</option>
+            <option>Traitement des Piscines</option>
+            <option>Jardinage & Espaces Verts</option>
+            <option>Plusieurs Services</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Type de Propriété</label>
+            <select>
+              <option>Appartement</option>
+              <option>Villa</option>
+              <option>Local Commercial</option>
+              <option>Entreprise / Industrie</option>
+              <option>Hôtel / Restaurant</option>
+              <option>Copropriété</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Ville</label>
+            <input type="text" placeholder="Votre ville">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Message (optionnel)</label>
+          <textarea placeholder="Décrivez votre besoin ou posez vos questions..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;font-size:1rem;padding:16px" onclick="submitForm(this)">
+          📋 Envoyer ma Demande de Devis
+        </button>
+        <p style="font-size:0.78rem;color:var(--gray-mid);text-align:center;margin-top:12px">Réponse garantie sous 2 heures • Devis gratuit & sans engagement</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MAP ── -->
+<div class="map-section">
+  <div class="map-inner">
+    <div class="map-text">
+      <h3>Trouvez-Nous</h3>
+      <p>Nous sommes situés au cœur de Casablanca, sur le Boulevard de la Corniche. Facile d'accès, nous intervenons également à domicile dans toute la région.</p>
+      <a href="https://maps.google.com/?q=Boulevard+de+la+Corniche+Casablanca" target="_blank" class="btn btn-gold">
+        📍 Voir sur Google Maps
+      </a>
+    </div>
+    <div class="map-frame">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3325.019!2d-7.6834!3d33.5921!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda7cdcd2a58b92b%3A0x67e70cb4c5e41d0c!2sBoulevard%20de%20la%20Corniche%2C%20Casablanca!5e0!3m2!1sfr!2sma!4v1"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#hero" class="logo">
+          <div class="logo-icon">GHN</div>
+          <div class="logo-text">
+            <div class="logo-name" style="color:white">GHN <span>PRO</span></div>
+            <div class="logo-sub" style="color:rgba(255,255,255,0.4)">Hygiène · Propreté · Sécurité</div>
+          </div>
+        </a>
+        <p>GHN PRO est votre partenaire de confiance pour tous vos besoins en hygiène, propreté et sécurité. Des solutions professionnelles pour un environnement sain et sécurisé, partout au Maroc.</p>
+        <div class="contact-social" style="margin-top:20px">
+          <a href="https://web.facebook.com/profile.php?id=61576533415444" target="_blank" class="social-btn" style="color:rgba(255,255,255,0.6);border-color:rgba(255,255,255,0.15)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/info.hnpro/" target="_blank" class="social-btn" style="color:rgba(255,255,255,0.6);border-color:rgba(255,255,255,0.15)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+          </a>
+          <a href="https://wa.me/212660101404" target="_blank" class="social-btn" style="color:rgba(255,255,255,0.6);border-color:rgba(255,255,255,0.15)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Nos Services</h5>
+        <a href="#hygiene">Dératisation</a>
+        <a href="#hygiene">Désinsectisation</a>
+        <a href="#hygiene">Désinfection</a>
+        <a href="#hygiene">Fumigation</a>
+        <a href="#nettoyage">Nettoyage des Vitres</a>
+        <a href="#nettoyage">Cristallisation Marbre</a>
+        <a href="#piscines">Traitement Piscines</a>
+        <a href="#jardinage">Jardinage</a>
+      </div>
+      <div class="footer-col">
+        <h5>Clientèle</h5>
+        <a href="#contact">Particuliers</a>
+        <a href="#contact">Entreprises</a>
+        <a href="#contact">Copropriétés</a>
+        <a href="#contact">Hôtels & Restaurants</a>
+        <a href="#contact">Établissements de Santé</a>
+        <a href="#contact">Industries</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <a href="tel:0660101404">📞 06 60 10 14 04</a>
+        <a href="tel:0660100511">📞 06 60 10 05 11</a>
+        <a href="mailto:info.ghnpro@gmail.com">✉️ info.ghnpro@gmail.com</a>
+        <a href="#">📍 46 Bd de la Corniche, Casa</a>
+        <a href="https://wa.me/212660101404" target="_blank">💬 WhatsApp</a>
+        <a href="https://web.facebook.com/profile.php?id=61576533415444" target="_blank">👍 Facebook</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <span>GHN PRO</span> — Groupe Hygiène Nettoyage. Tous droits réservés.</p>
+      <p style="color:rgba(255,255,255,0.35)">ghnpro.ma · Casablanca, Maroc</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ── WHATSAPP FLOAT ── -->
+<a href="https://wa.me/212660101404?text=Bonjour%20GHN%20PRO%2C%20je%20souhaite%20un%20devis%20gratuit" target="_blank" class="wa-float" title="Contactez-nous sur WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+// ── Navbar scroll effect ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── Mobile menu ──
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ── Intersection Observer for fade-up animations ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// ── Active nav on scroll ──
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks = document.querySelectorAll('.nav-links a, .page-nav a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+
+// ── Form submit ──
+function submitForm(btn) {
+  const form = btn.closest('.contact-form');
+  const inputs = form.querySelectorAll('input[type="text"], input[type="tel"], select');
+  let valid = true;
+  inputs.forEach(i => { if (!i.value.trim()) { i.style.borderColor = '#e74c3c'; valid = false; } else { i.style.borderColor = ''; } });
+  if (!valid) { alert('Veuillez remplir les champs obligatoires (*).'); return; }
+  btn.textContent = '✅ Demande Envoyée !';
+  btn.style.background = '#27ae60';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.innerHTML = '📋 Envoyer ma Demande de Devis';
+    btn.style.background = '';
+    btn.disabled = false;
+    form.querySelectorAll('input, select, textarea').forEach(i => i.value = '');
+  }, 4000);
+}
+
+// ── Smooth scroll ──
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>
